@@ -1,0 +1,100 @@
+/* Макет админки Kinotower (по образцу AdminLTE) */
+:root {
+    --c-info: #17a2b8; --c-secondary: #6c757d; --c-primary: #007bff;
+    --c-success: #28a745; --c-warning: #ffc107; --c-danger: #dc3545;
+    --sidebar-w: 250px;
+}
+body { background: #f4f6f9; min-height: 100vh; font-family: "Segoe UI", "Source Sans Pro", Arial, sans-serif; }
+.icon { vertical-align: -2px; flex-shrink: 0; }
+
+/* ---------- Каркас ---------- */
+.admin-wrapper { display: flex; min-height: 100vh; }
+.admin-sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: #343a40; color: #c2c7d0;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto; transition: width .2s;
+    box-shadow: 0 14px 28px rgba(0,0,0,.25);
+}
+.admin-sidebar .brand {
+    display: flex; align-items: center; gap: 10px; padding: 14px 22px; font-size: 1.25rem;
+    font-weight: 300; color: #fff; text-decoration: none; border-bottom: 1px solid #4b545c; white-space: nowrap;
+}
+.admin-sidebar .nav { padding: 10px 8px; }
+.admin-sidebar .nav-link {
+    display: flex; align-items: center; gap: 12px; color: #c2c7d0; padding: 9px 18px;
+    border-radius: 4px; margin-bottom: 3px; white-space: nowrap;
+}
+.admin-sidebar .nav-link .icon { width: 20px; height: 20px; }
+.admin-sidebar .nav-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+.admin-sidebar .nav-link.active { background: var(--c-primary); color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+
+/* Свёрнутое меню (кнопка ☰) */
+body.sidebar-collapsed .admin-sidebar { width: 70px; }
+body.sidebar-collapsed .admin-sidebar .label { display: none; }
+body.sidebar-collapsed .admin-sidebar .brand,
+body.sidebar-collapsed .admin-sidebar .nav-link { justify-content: center; padding-left: 0; padding-right: 0; }
+
+.admin-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.admin-topbar {
+    background: #fff; border-bottom: 1px solid #dee2e6; padding: 8px 16px; height: 57px;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.admin-topbar .toggle { background: none; border: 0; color: #6c757d; padding: 6px 8px; }
+.admin-topbar .toggle:hover { color: #343a40; }
+.admin-topbar .admin-name { color: #6c757d; }
+.admin-content { padding: 20px 16px; flex: 1; }
+.page-title { font-size: 1.8rem; font-weight: 700; margin: 0 0 16px; }
+.admin-footer { padding: 14px 16px; background: #fff; border-top: 1px solid #dee2e6; color: #869099; }
+.admin-footer strong { color: #869099; }
+
+/* ---------- Карточки и таблицы ---------- */
+.card { border: 0; box-shadow: 0 0 1px rgba(0,0,0,.125), 0 1px 3px rgba(0,0,0,.2); }
+.card-header { background: #fff; }
+.table > :not(caption) > * > * { padding: .9rem .75rem; vertical-align: middle; }
+.table thead th { border-bottom: 2px solid #dee2e6; font-weight: 700; white-space: nowrap; }
+.table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: rgba(0,0,0,.05); }
+
+.badge-genre {
+    background: var(--c-info); color: #fff; font-size: .72rem; font-weight: 700;
+    padding: .25em .45em; border-radius: .25rem; margin-right: 2px; display: inline-block;
+}
+
+/* ---------- Кнопки в цветах AdminLTE ---------- */
+.btn-primary  { --bs-btn-bg: var(--c-primary); --bs-btn-border-color: var(--c-primary); --bs-btn-hover-bg: #0069d9; --bs-btn-hover-border-color: #0062cc; }
+.btn-info     { --bs-btn-bg: var(--c-info); --bs-btn-border-color: var(--c-info); --bs-btn-color: #fff; --bs-btn-hover-bg: #138496; --bs-btn-hover-border-color: #117a8b; --bs-btn-hover-color: #fff; }
+.btn-success  { --bs-btn-bg: var(--c-success); --bs-btn-border-color: var(--c-success); --bs-btn-hover-bg: #218838; --bs-btn-hover-border-color: #1e7e34; }
+.btn-warning  { --bs-btn-bg: var(--c-warning); --bs-btn-border-color: var(--c-warning); --bs-btn-color: #1f2d3d; }
+.btn-danger   { --bs-btn-bg: var(--c-danger); --bs-btn-border-color: var(--c-danger); }
+.btn-dark-gray { background: #6c757d; border-color: #6c757d; color: #fff; }
+.btn-dark-gray:hover { background: #5a6268; color: #fff; }
+
+/* Квадратные кнопки действий в таблице */
+.actions { display: flex; gap: 6px; flex-wrap: nowrap; }
+.actions form { margin: 0; }
+.btn-act {
+    width: 33px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 3px;
+}
+
+/* Плашки статистики на главной */
+.small-box { border-radius: .25rem; color: #fff; position: relative; overflow: hidden; }
+.small-box .inner { padding: 14px 16px; }
+.small-box h3 { font-size: 2.2rem; font-weight: 700; margin: 0; }
+.small-box .big-icon { position: absolute; right: 14px; top: 14px; opacity: .25; }
+.small-box .footer-link {
+    display: block; text-align: center; padding: 4px 0; color: rgba(255,255,255,.85);
+    background: rgba(0,0,0,.1); text-decoration: none;
+}
+.small-box .footer-link:hover { color: #fff; background: rgba(0,0,0,.15); }
+.bg-c-info { background: var(--c-info); } .bg-c-success { background: var(--c-success); }
+.bg-c-warning { background: var(--c-warning); color: #1f2d3d; } .bg-c-danger { background: var(--c-danger); }
+.bg-c-warning .footer-link { color: rgba(0,0,0,.6); }
+
+/* ---------- Вход ---------- */
+.login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #e9ecef; }
+.login-box { width: 380px; }
+.login-logo { font-size: 2.2rem; font-weight: 300; color: #495057; text-align: center; margin-bottom: 10px; }
+
+@media (max-width: 768px) {
+    .admin-wrapper { flex-direction: column; }
+    .admin-sidebar { width: 100%; height: auto; position: static; }
+}
