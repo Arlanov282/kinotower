@@ -61,6 +61,12 @@
                                 <a href="{{ route('admin.films.categories.index', $film) }}" class="btn btn-secondary btn-act" title="Жанры фильма">
                                     <x-icon name="tag" size="15" />
                                 </a>
+                                <a href="{{ route('admin.reviews.index', ['film_id' => $film->id]) }}" class="btn btn-primary btn-act" title="Отзывы">
+                                    <x-icon name="comments" size="15" />
+                                </a>
+                                <a href="{{ route('admin.ratings.index', ['film_id' => $film->id]) }}" class="btn btn-success btn-act" title="Оценки">
+                                    <x-icon name="star" size="15" />
+                                </a>
                                 <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-warning btn-act" title="Редактировать">
                                     <x-icon name="edit" size="15" />
                                 </a>
