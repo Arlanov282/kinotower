@@ -50,7 +50,7 @@ class DemoSeeder extends Seeder
             $film->categories()->attach(Category::whereIn('name', $genres)->pluck('id'));
 
             foreach ($users->random(4) as $user) {
-                Rating::create(['film_id' => $film->id, 'user_id' => $user->id, 'ball' => rand(6, 10)]);
+                Rating::create(['film_id' => $film->id, 'user_id' => $user->id, 'ball' => rand(1, 5)]);
             }
             foreach ($users->random(2) as $user) {
                 Review::create([

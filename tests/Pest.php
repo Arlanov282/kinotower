@@ -41,7 +41,28 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * Создаёт справочник полов (Мужской, Женский).
+ */
+function createGenders(): void
 {
-    // ..
+    if (\App\Models\Gender::count() === 0) {
+        \App\Models\Gender::create(['name' => 'Мужской']);
+        \App\Models\Gender::create(['name' => 'Женский']);
+    }
+}
+
+/**
+ * Создаёт пользователя и Bearer токен для закрытых эндпоинтов.
+ *
+ * @return array{0: \App\Models\User, 1: string}
+ */
+function createUserWithToken(array $attributes = []): array
+{
+    createGenders();
+
+    $user = \App\Models\User::factory()->create($attributes);
+    $token = $user->createToken('test')->plainTextToken;
+
+    return [$user, $token];
 }
